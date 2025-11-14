@@ -1,0 +1,83 @@
+CREATE TABLE CATEGORIA (
+    ID_CATEGORIA NUMBER NOT NULL,
+    ID_PRODUCTO NUMBER NOT NULL,
+    NOMBRE VARCHAR2(40) NOT NULL,
+    DESCRIPCION VARCHAR2(40),
+    FECHA_CREACION DATE DEFAULT SYSDATE,
+    FECHA_MODIFICACION DATE,
+    CONSTRAINT pk_id_categorias PRIMARY KEY (ID_CATEGORIA)
+);
+
+CREATE TABLE PRODUCTO (
+    ID_PRODUCTO NUMBER NOT NULL,
+    NOMBRE VARCHAR2(40) NOT NULL,
+    PRECIO NUMBER NOT NULL,
+    STOCK NUMBER NOT NULL,
+    ID_CATEGORIA NUMBER NOT NULL,
+    DESCRIPCION VARCHAR2(40),
+    FECHA_CREACION DATE DEFAULT SYSDATE,
+    FECHA_MODIFICACION DATE,
+    CONSTRAINT pk_id_productos PRIMARY KEY (ID_PRODUCTO),
+    CONSTRAINT fk_id_categoria_productos FOREIGN KEY (ID_CATEGORIA) REFERENCES CATEGORIA (ID_CATEGORIA)
+);
+
+CREATE TABLE CLIENTE (
+    ID_CLIENTE NUMBER NOT NULL,
+    NOMBRE VARCHAR2(40) NOT NULL,
+    APELLIDOS VARCHAR2(40) NOT NULL,
+    CORREO VARCHAR2(40) NOT NULL,
+    TELEFONO NUMBER NOT NULL,
+    FECHA_CREACION DATE DEFAULT SYSDATE,
+    FECHA_MODIFICACION DATE,
+    CONSTRAINT pk_id_cliente_clientes PRIMARY KEY (ID_CLIENTE)
+);
+
+CREATE TABLE VENTA (
+    ID_VENTA NUMBER NOT NULL,
+    ID_CLIENTE NUMBER NOT NULL,
+    ID_PRODUCTO NUMBER NOT NULL,
+    CANTIDAD NUMBER NOT NULL,
+    FECHA_CREACION DATE DEFAULT SYSDATE,
+    FECHA_MODIFICACION DATE,
+    CONSTRAINT pk_id_venta_ventas PRIMARY KEY (ID_VENTA),
+    CONSTRAINT fk_id_cliente_ventas FOREIGN KEY (ID_CLIENTE) REFERENCES CLIENTE (ID_CLIENTE),
+    CONSTRAINT fk_id_producto_ventas FOREIGN KEY (ID_PRODUCTO) REFERENCES PRODUCTO (ID_PRODUCTO)
+);
+
+
+COMMENT ON TABLE CATEGORIA IS 'Tabla que contiene las categorias de los prductos';
+COMMENT ON COLUMN CATEGORIA.ID_CATEGORIA IS 'LLave primaria de la tabla categoria';
+COMMENT ON COLUMN CATEGORIA.NOMBRE IS 'Nombre de la categoria';
+COMMENT ON COLUMN CATEGORIA.DESCRIPCION IS 'Descripcion de la categoria';
+COMMENT ON COLUMN CATEGORIA.FECHA_CREACION IS 'Campo de control que indica la fecha de creacion en la BD';
+COMMENT ON COLUMN CATEGORIA.FECHA_MODIFICACION IS 'Campo de control que indica la fecha de modificacion en la BD';
+
+
+COMMENT ON TABLE PRODUCTO IS 'Tabla que contiene la informacion de los productos';
+COMMENT ON COLUMN PRODUCTO.ID_PRODUCTO IS 'LLave primaria de la tabla productos';
+COMMENT ON COLUMN PRODUCTO.NOMBRE IS 'Nombre del producto';
+COMMENT ON COLUMN PRODUCTO.PRECIO IS 'precio del producto';
+COMMENT ON COLUMN PRODUCTO.STOCK IS 'Cantidad disponible en inventario para venta';
+COMMENT ON COLUMN PRODUCTO.ID_CATEGORIA IS 'LLave foranea ID_CATEGORIA que hace referencia a la tabla categoria';
+COMMENT ON COLUMN PRODUCTO.DESCRIPCION IS 'Descripcion del producto';
+COMMENT ON COLUMN PRODUCTO.FECHA_CREACION IS 'Campo de control que indica la fecha de creacion en la BD';
+COMMENT ON COLUMN PRODUCTO.FECHA_MODIFICACION IS 'Campo de control que indica la fecha de modificacion en la BD';
+
+
+COMMENT ON TABLE CLIENTE IS 'Tabla que contiene la informacion de los clientes';
+COMMENT ON COLUMN CLIENTE.ID_CLIENTE IS 'LLave primaria de la tabla cliente';
+COMMENT ON COLUMN CLIENTE.NOMBRE IS 'Nombre del cliente';
+COMMENT ON COLUMN CLIENTE.APELLIDOS IS 'Apellidos del cliente';
+COMMENT ON COLUMN CLIENTE.CORREO IS 'Correo del cliente';
+COMMENT ON COLUMN CLIENTE.TELEFONO IS 'Telefono del cliente';
+COMMENT ON COLUMN CLIENTE.FECHA_CREACION IS 'Campo de control que indica la fecha de creacion en el sistema';
+COMMENT ON COLUMN CLIENTE.FECHA_MODIFICACION IS 'Campo de control que indica la fecha de modificacion en la BD';
+
+
+COMMENT ON TABLE VENTA IS 'Tabla que contiene la informacion de las ventas';
+COMMENT ON COLUMN VENTA.ID_VENTA IS 'LLave primaria de la tabla VENTA';
+COMMENT ON COLUMN VENTA.ID_CLIENTE IS 'LLave foranea ID_CLIENTE que hace referencia a la tabla CLIENTE';
+COMMENT ON COLUMN VENTA.ID_PRODUCTO IS 'LLave foranea ID_PRODUCTO que hace referencia a la tabla PRODUCTO';
+COMMENT ON COLUMN VENTA.CANTIDAD IS 'Numero de unidades solicitadas del producto en la venta';
+COMMENT ON COLUMN VENTA.FECHA_CREACION IS 'Campo de control que indica la fecha de creacion en la BD';
+COMMENT ON COLUMN VENTA.FECHA_MODIFICACION IS 'Campo de control que indica la fecha de modificacion en la BD';
